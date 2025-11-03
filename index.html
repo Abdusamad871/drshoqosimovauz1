@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dr. Shoqosimova Klinikasi - Login & Sign Up</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4fa;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .auth-container {
+    background: white;
+    width: 380px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,86,179,0.2);
+    overflow: hidden;
+    position: relative;
+  }
+  .tabs {
+    display: flex;
+    background: #0056b3;
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 1rem 0;
+    color: #cbd7ea;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .tab.active {
+    background: white;
+    color: #0056b3;
+    cursor: default;
+  }
+  .form-container {
+    padding: 2rem 2.5rem;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #003d80;
+  }
+  input {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    border: 1.8px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  input:focus {
+    border-color: #0056b3;
+    outline: none;
+  }
+  button {
+    padding: 0.9rem;
+    background: #0056b3;
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover,
+  button:focus {
+    background: #003d80;
+    outline: none;
+  }
+  .switch-text {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: #555;
+  }
+  .switch-text button {
+    background: none;
+    border: none;
+    color: #0056b3;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: underline;
+    padding: 0;
+    font-size: 0.95rem;
+  }
+  .switch-text button:hover,
+  .switch-text button:focus {
+    color: #003d80;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="auth-container" role="main" aria-label="Authentication forms">
+  <div class="tabs" role="tablist">
+    <div class="tab active" id="login-tab" role="tab" aria-selected="true" tabindex="0" aria-controls="login-panel">Login</div>
+    <div class="tab" id="signup-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="signup-panel">Sign Up</div>
+  </div>
+  <div class="form-container">
+    <form id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" name="login-email" placeholder="you@example.com" required autocomplete="username" />
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" name="login-password" placeholder="Password" required autocomplete="current-password" />
+      <button type="submit">Sign In</button>
+      <p class="switch-text">Don't have an account? <button type="button" id="to-signup">Sign Up</button></p>
+    </form>
+    <form id="signup-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
+      <label for="signup-name">Full Name</label>
+      <input type="text" id="signup-name" name="signup-name" placeholder="Your full name" required autocomplete="name" />
+      <label for="signup-email">Email</label>
+      <input type="email" id="signup-email" name="signup-email" placeholder="you@example.com" required autocomplete="email" />
+      <label for="signup-password">Password</label>
+      <input type="password" id="signup-password" name="signup-password" placeholder="Password" required autocomplete="new-password" />
+      <label for="signup-password-confirm">Confirm Password</label>
+      <input type="password" id="signup-password-confirm" name="signup-password-confirm" placeholder="Confirm Password" required autocomplete="new-password" />
+      <button type="submit">Create Account</button>
+      <p class="switch-text">Already have an account? <button type="button" id="to-login">Login</button></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  const loginTab = document.getElementById('login-tab');
+  const signupTab = document.getElementById('signup-tab');
+  const loginPanel = document.getElementById('login-panel');
+  const signupPanel = document.getElementById('signup-panel');
+  const toSignupBtn = document.getElementById('to-signup');
+  const toLoginBtn = document.getElementById('to-login');
+
+  function switchToSignup() {
+    loginTab.classList.remove('active');
+    loginTab.setAttribute('aria-selected', 'false');
+    loginTab.setAttribute('tabindex', '-1');
+    signupTab.classList.add('active');
+    signupTab.setAttribute('aria-selected', 'true');
+    signupTab.setAttribute('tabindex', '0');
+
+    loginPanel.hidden = true;
+    signupPanel.hidden = false;
+    signupPanel.querySelector('input').focus();
+  }
+
+  function switchToLogin() {
+    signupTab.classList.remove('active');
+    signupTab.setAttribute('aria-selected', 'false');
+    signupTab.setAttribute('tabindex', '-1');
+    loginTab.classList.add('active');
+    loginTab.setAttribute('aria-selected', 'true');
+    loginTab.setAttribute('tabindex', '0');
+
+    signupPanel.hidden = true;
+    loginPanel.hidden = false;
+    loginPanel.querySelector('input').focus();
+  }
+
+  loginTab.addEventListener('click', switchToLogin);
+  signupTab.addEventListener('click', switchToSignup);
+
+  toSignupBtn.addEventListener('click', switchToSignup);
+  toLoginBtn.addEventListener('click', switchToLogin);
+
+  // Keyboard accessibility for tabs
+  loginTab.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      switchToSignup();
+    }
+  });
+  signupTab.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      switchToLogin();
+    }
+  });
+
+  // Simple client-side signup validation
+  const signupForm = signupPanel;
+  signupForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const password = signupForm['signup-password'].value;
+    const confirm = signupForm['signup-password-confirm'].value;
+    if (password !== confirm) {
+      alert('Passwords do not match.');
+      signupForm['signup-password-confirm'].focus();
+      return;
+    }
+    alert('Account created successfully! (Demo only)');
+    signupForm.reset();
+    switchToLogin();
+  });
+
+  // Simple login form submit demo
+  const loginForm = loginPanel;
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Login successful! (Demo only)');
+    loginForm.reset();
+  });
+</script>
+
+</body>
+</html>
